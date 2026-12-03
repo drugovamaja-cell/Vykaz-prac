@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Výkaz prác a faktúra — jednoduchý formulár</title>
+  <title>Výkaz prác — osobný režim vodiča</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -21,6 +21,8 @@
       --green-bg: #dcfce7;
       --soft: #f8fafc;
       --soft-blue: #eef5fc;
+      --lock-bg: #fef2f2;
+      --lock-ink: #991b1b;
     }
     * { box-sizing: border-box; }
     body {
@@ -50,72 +52,43 @@
     }
     header.hero h1 {
       margin: 0;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
     header.hero p {
       margin: 4px 0 0;
       font-size: 0.9rem;
       color: #e2e8f0;
     }
+    .hero-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     .hero-pill {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       white-space: nowrap;
     }
-
-    .step-banner {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 760px) {
-      .step-banner { grid-template-columns: 1fr; }
-    }
-    .step-box {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-left: 5px solid var(--navy);
+    .lock-banner {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--teal);
       border-radius: 10px;
-      padding: 10px 14px;
-    }
-    .step-box.s2 { border-left-color: var(--teal); }
-    .step-box.s3 { border-left-color: var(--amber); }
-    .step-num {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .step-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 1px;
-    }
-    .step-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 14px;
+      padding: 11px 15px;
       margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
     }
-    @media (max-width: 920px) {
-      .grid-main { grid-template-columns: 1fr; }
-    }
-
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -147,44 +120,21 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 920px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
     .form-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
       margin-bottom: 11px;
     }
-    .date-sk-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .date-sk-group select {
-      padding: 9px 6px;
-      text-align: center;
-      font-weight: 600;
-    }
-    .dot-sep {
-      font-weight: 800;
-      color: var(--muted);
-    }
-
-    .time-sk-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .time-sk-group select {
-      padding: 9px 6px;
-      text-align: center;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .colon-sep {
-      font-weight: 800;
-      color: var(--navy);
-    }
-
     label {
       display: block;
       font-size: 0.82rem;
@@ -194,6 +144,7 @@
     }
     input[type="text"],
     input[type="number"],
+    input[type="password"],
     select {
       width: 100%;
       padding: 9px 10px;
@@ -203,11 +154,20 @@
       color: var(--ink);
       background: #fff;
     }
-    input:focus, select:focus {
-      outline: 2px solid rgba(36, 75, 115, 0.25);
-      border-color: var(--navy-2);
+    .date-sk-group, .time-sk-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
-
+    .date-sk-group select, .time-sk-group select {
+      padding: 9px 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .dot-sep, .colon-sep {
+      font-weight: 800;
+      color: var(--navy);
+    }
     .quick-chips {
       display: flex;
       flex-wrap: wrap;
@@ -224,10 +184,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .chip-btn:hover {
-      background: #dbeafe;
-    }
-
+    .chip-btn:hover { background: #dbeafe; }
     .preview-strip {
       background: var(--soft-blue);
       border: 1px solid #bfdbfe;
@@ -242,16 +199,13 @@
       margin-bottom: 11px;
       font-weight: 600;
     }
-
     .check-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 11px;
     }
-    @media (max-width: 540px) {
-      .check-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 540px) { .check-row { grid-template-columns: 1fr; } }
     .check-box {
       display: flex;
       align-items: center;
@@ -271,7 +225,6 @@
       accent-color: var(--navy);
       flex-shrink: 0;
     }
-
     .btn-bar {
       display: flex;
       flex-wrap: wrap;
@@ -285,7 +238,6 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--navy-2); }
@@ -294,9 +246,7 @@
     .btn-light { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
     .btn-light:hover { background: #e2e8f0; }
     .btn-danger { background: #fee2e2; color: #991b1b; }
-    .btn-danger:hover { background: #fecaca; }
     .btn-sm { padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; }
-
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -313,29 +263,10 @@
       background: #e6f4f1;
       border-color: #7cc4bc;
     }
-    .sum-tile .t-head {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .sum-tile .t-hrs {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 2px;
-    }
-    .sum-tile .t-eur {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--teal);
-      margin-top: 2px;
-    }
-    .sum-tile .t-rate {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    .sum-tile .t-head { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .sum-tile .t-hrs { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .sum-tile .t-eur { font-size: 0.96rem; font-weight: 700; color: var(--teal); margin-top: 2px; }
+    .sum-tile .t-rate { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .table-scroll { overflow-x: auto; }
     table {
       width: 100%;
@@ -377,46 +308,44 @@
       font-weight: 800;
       color: var(--navy);
     }
+    .link-box {
+      background: var(--soft);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      word-break: break-all;
+      margin-top: 6px;
+    }
     .small-note {
       font-size: 0.8rem;
       color: var(--muted);
       margin-top: 6px;
     }
-    details.collapsible summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 0.95rem;
-      list-style: none;
-    }
-    details.collapsible summary::-webkit-details-marker { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <div>
-        <h1>Výkaz prác a podklad pre faktúru</h1>
-        <p>Slovenský dátum (deň.mesiac.rok) • 24-hodinový čas (00:00–23:59) • Viacerí vodiči • Opakované úseky v dni</p>
+        <h1 id="mainTitle">Výkaz prác a podklad pre faktúru</h1>
+        <p id="mainSubtitle">Slovenský dátum (deň.mesiac.rok) • 24-hodinový čas (00:00–23:59) • Osobný režim vodiča</p>
       </div>
-      <div class="hero-pill" id="heroTotalPill">Celkom: 0,00 €</div>
+      <div class="hero-right">
+        <div class="hero-pill" id="heroTotalPill">Celkom: 0,00 €</div>
+        <button type="button" class="btn-light btn-sm" id="toggleModeBtn">Režim správcu / PIN</button>
+      </div>
     </header>
 
-    <div class="step-banner">
-      <div class="step-box">
-        <div class="step-num">1. krok</div>
-        <div class="step-title">Vyberte vodiča a mesiac</div>
-        <div class="step-desc">Zvolíte vodiča (automaticky načíta jeho sadzby) a obdobie napr. 11.2026.</div>
+    <div class="lock-banner" id="modeBanner">
+      <div id="modeBannerText">
+        <strong>Osobný režim:</strong> Zobrazuje a upravuje výkaz len pre vybraného vodiča, aby nedošlo k nechcenej zmene výkazu iného kolegu.
       </div>
-      <div class="step-box s2">
-        <div class="step-num">2. krok</div>
-        <div class="step-title">Zapíšte časy a stroj</div>
-        <div class="step-desc">Vyberiete deň.mesiac.rok, čas Od–Do (24h) a kliknete Pridať záznam.</div>
-      </div>
-      <div class="step-box s3">
-        <div class="step-num">3. krok</div>
-        <div class="step-title">Stiahnite Excel (.xls)</div>
-        <div class="step-desc">V Exceli máte sumár hodín aj sumár v € za každý typ sadzby a celkovú sumu.</div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <input type="password" id="pinInput" placeholder="PIN kód" style="width:110px;padding:6px 8px;" />
+        <button type="button" class="btn-teal btn-sm" id="unlockBtn">Odomknúť / Správca</button>
+        <button type="button" class="btn-light btn-sm hidden" id="lockBtn">Zamknúť do režimu vodiča</button>
       </div>
     </div>
 
@@ -424,7 +353,7 @@
       <section class="card">
         <h2><span class="num-circle">2</span> Zadanie odpracovaného úseku (24h)</h2>
 
-        <div class="quick-chips" aria-label="Rýchly výber stroja alebo dvora">
+        <div class="quick-chips">
           <button type="button" class="chip-btn" data-preset="A|Dvor">Dvor (Typ A)</button>
           <button type="button" class="chip-btn" data-preset="B|MAN">MAN (Typ B)</button>
           <button type="button" class="chip-btn" data-preset="B|40">Stroj 40 (Typ B)</button>
@@ -439,11 +368,11 @@
           <div>
             <label>Dátum (deň . mesiac . rok)</label>
             <div class="date-sk-group">
-              <select id="skDay" aria-label="Deň"></select>
+              <select id="skDay"></select>
               <span class="dot-sep">.</span>
-              <select id="skMonth" aria-label="Mesiac"></select>
+              <select id="skMonth"></select>
               <span class="dot-sep">.</span>
-              <select id="skYear" aria-label="Rok"></select>
+              <select id="skYear"></select>
             </div>
           </div>
 
@@ -461,24 +390,24 @@
           <div>
             <label>Od (24h)</label>
             <div class="time-sk-group">
-              <select id="startHour" aria-label="Hodina Od"></select>
+              <select id="startHour"></select>
               <span class="colon-sep">:</span>
-              <select id="startMin" aria-label="Minúty Od"></select>
+              <select id="startMin"></select>
             </div>
           </div>
 
           <div>
             <label>Do (24h)</label>
             <div class="time-sk-group">
-              <select id="endHour" aria-label="Hodina Do"></select>
+              <select id="endHour"></select>
               <span class="colon-sep">:</span>
-              <select id="endMin" aria-label="Minúty Do"></select>
+              <select id="endMin"></select>
             </div>
           </div>
 
           <div>
             <label for="machineLabel">Stroj / popis práce</label>
-            <input type="text" id="machineLabel" value="Dvor" placeholder="napr. Dvor, MAN, 40" />
+            <input type="text" id="machineLabel" value="Dvor" />
           </div>
         </div>
 
@@ -495,7 +424,7 @@
 
         <div class="preview-strip" id="entryPreview">
           <span>Úsek: 06:00 – 07:30 (1,50 h)</span>
-          <span>Po započítaní dňa: uvidíte po pridaní</span>
+          <span>Dátum: 09.11.2026</span>
         </div>
 
         <div class="btn-bar">
@@ -503,81 +432,104 @@
           <button type="button" class="btn-light" id="loadSampleBtn">Načítať ukážku 11.2026 (Richard Bimbo)</button>
           <button type="button" class="btn-danger btn-sm" id="clearEntriesBtn">Vymazať mesiac</button>
         </div>
-        <p class="small-note">
-          Ak v ten istý deň vodič robí opakovane (napr. <strong>Dvor</strong> → <strong>MAN</strong> → <strong>Dvor</strong>), len zmeňte čas <em>Od – Do</em> a typ/stroj a kliknite znova na <strong>+ Pridať záznam do výkazu</strong>.
-        </p>
       </section>
 
       <section class="card">
-        <h2><span class="num-circle">1</span> Vodič a obdobie</h2>
-        <div class="form-row">
-          <div>
-            <label for="driverSelect">Vybraný vodič</label>
-            <select id="driverSelect"></select>
+        <h2><span class="num-circle">1</span> Vodič, obdobie a osobný odkaz</h2>
+
+        <div id="driverLockedView" style="background:var(--soft-blue);border:1px solid #bfdbfe;border-radius:9px;padding:10px 12px;margin-bottom:11px;">
+          <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">AKTÍVNY VODIČ (ZAMKNUTÝ VÝBER)</div>
+          <div style="font-size:1.08rem;font-weight:800;color:var(--navy);" id="lockedDriverNameDisplay">Richard Bimbo</div>
+          <div class="small-note" style="margin-top:2px;">Aby ste omylom neupravili výkaz iného kolegu, prepínanie vodičov a cenníkov je v režime vodiča skryté.</div>
+        </div>
+
+        <div id="adminControlsBox" class="hidden">
+          <div class="form-row">
+            <div>
+              <label for="driverSelect">Vybrať vodiča (len správca)</label>
+              <select id="driverSelect"></select>
+            </div>
+            <div>
+              <label for="periodInput">Obdobie (mesiac.rok)</label>
+              <input type="text" id="periodInput" value="11.2026" />
+            </div>
           </div>
+
+          <div class="form-row">
+            <div>
+              <label for="newDriverName">Nový vodič</label>
+              <input type="text" id="newDriverName" placeholder="Meno a priezvisko" />
+            </div>
+            <div>
+              <label for="driverPinField">PIN vodiča (napr. 1111)</label>
+              <input type="text" id="driverPinField" placeholder="4-miestny PIN" />
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:6px;">
+              <button type="button" class="btn-light btn-sm" id="saveDriverBtn">Uložiť vodiča</button>
+              <button type="button" class="btn-danger btn-sm" id="deleteDriverBtn">Zmazať</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="rateA">Typ A (€/h)</label>
+              <input type="number" step="0.01" id="rateA" value="10.00" />
+            </div>
+            <div>
+              <label for="descA">Charakteristika A</label>
+              <input type="text" id="descA" value="Dvor" />
+            </div>
+            <div>
+              <label for="rateB">Typ B (€/h)</label>
+              <input type="number" step="0.01" id="rateB" value="13.00" />
+            </div>
+            <div>
+              <label for="descB">Charakteristika B</label>
+              <input type="text" id="descB" value="AC 35, AC 40, LTM 1040+, Man, Kamion" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="rateC">Typ C (€/h)</label>
+              <input type="number" step="0.01" id="rateC" value="2.00" />
+            </div>
+            <div>
+              <label for="descC">Charakteristika C</label>
+              <input type="text" id="descC" value="vikend/sviatok" />
+            </div>
+            <div>
+              <label for="rateD">Typ D (€/h)</label>
+              <input type="number" step="0.01" id="rateD" value="0.00" />
+            </div>
+            <div>
+              <label for="descD">Charakteristika D</label>
+              <input type="text" id="descD" value="" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="adminPinField">PIN správcu (predvolene 0000)</label>
+              <input type="text" id="adminPinField" value="0000" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="button" class="btn-primary btn-sm" id="saveRatesBtn">Uložiť sadzby a PINy</button>
+            </div>
+          </div>
+
           <div>
-            <label for="periodInput">Obdobie (mesiac.rok)</label>
-            <input type="text" id="periodInput" value="11.2026" placeholder="napr. 11.2026" />
+            <label>Osobný odkaz pre aktuálneho vodiča (pošlite len jemu)</label>
+            <div class="link-box" id="personalLinkBox"></div>
           </div>
         </div>
 
-        <div class="form-row">
+        <div id="driverPeriodOnlyBox" class="form-row">
           <div>
-            <label for="newDriverName">Pridať nového vodiča</label>
-            <input type="text" id="newDriverName" placeholder="Meno a priezvisko" />
-          </div>
-          <div style="display:flex;align-items:flex-end;gap:6px;">
-            <button type="button" class="btn-light" id="saveDriverBtn">Pridať / prepnúť</button>
-            <button type="button" class="btn-danger btn-sm" id="deleteDriverBtn">Zmazať</button>
+            <label for="driverPeriodInput">Obdobie (mesiac.rok)</label>
+            <input type="text" id="driverPeriodInput" value="11.2026" />
           </div>
         </div>
-
-        <details class="collapsible" style="margin-top:10px;border-top:1px solid #e2e8f0;padding-top:10px;">
-          <summary>Sadzby a názvy typov pre vodiča (kliknutím rozbalíte)</summary>
-          <div style="margin-top:10px;">
-            <div class="form-row">
-              <div>
-                <label for="rateA">Typ A (€/h)</label>
-                <input type="number" step="0.01" id="rateA" value="10.00" />
-              </div>
-              <div>
-                <label for="descA">Charakteristika A</label>
-                <input type="text" id="descA" value="Dvor" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div>
-                <label for="rateB">Typ B (€/h)</label>
-                <input type="number" step="0.01" id="rateB" value="13.00" />
-              </div>
-              <div>
-                <label for="descB">Charakteristika B</label>
-                <input type="text" id="descB" value="AC 35, AC 40, LTM 1040+, Man, Kamion" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div>
-                <label for="rateC">Typ C (€/h víkend/sviatok)</label>
-                <input type="number" step="0.01" id="rateC" value="2.00" />
-              </div>
-              <div>
-                <label for="descC">Charakteristika C</label>
-                <input type="text" id="descC" value="vikend/sviatok" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div>
-                <label for="rateD">Typ D (€/h)</label>
-                <input type="number" step="0.01" id="rateD" value="0.00" />
-              </div>
-              <div>
-                <label for="descD">Charakteristika D</label>
-                <input type="text" id="descD" value="" />
-              </div>
-            </div>
-            <button type="button" class="btn-primary btn-sm" id="saveRatesBtn">Uložiť sadzby vodiča</button>
-          </div>
-        </details>
       </section>
     </div>
 
@@ -620,7 +572,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "vykaz_prac_sk_24h_v2";
+      const STORAGE_KEY = "vykaz_prac_sk_24h_isolated_v1";
 
       const SLOVAK_FIXED_HOLIDAYS = new Set([
         "01-01", "01-06", "05-01", "05-08", "07-05",
@@ -630,6 +582,7 @@
 
       const DEFAULT_DRIVERS = {
         "Richard Bimbo": {
+          pin: "1010",
           rates: { A: 10.00, B: 13.00, C: 2.00, D: 0.00 },
           descs: {
             A: "Dvor",
@@ -639,6 +592,7 @@
           }
         },
         "Stanislav Druga": {
+          pin: "2020",
           rates: { A: 11.00, B: 13.00, C: 2.00, D: 15.00 },
           descs: {
             A: "Dvor",
@@ -654,96 +608,6 @@
         "05 (máj)", "06 (jún)", "07 (júl)", "08 (august)",
         "09 (september)", "10 (október)", "11 (november)", "12 (december)"
       ];
-
-      function initDateAndTimePickers() {
-        const daySel = document.getElementById("skDay");
-        const monSel = document.getElementById("skMonth");
-        const yrSel = document.getElementById("skYear");
-
-        daySel.innerHTML = "";
-        for (let d = 1; d <= 31; d++) {
-          const val = String(d).padStart(2, "0");
-          const opt = document.createElement("option");
-          opt.value = val;
-          opt.textContent = val;
-          daySel.appendChild(opt);
-        }
-
-        monSel.innerHTML = "";
-        for (let m = 1; m <= 12; m++) {
-          const val = String(m).padStart(2, "0");
-          const opt = document.createElement("option");
-          opt.value = val;
-          opt.textContent = MONTH_NAMES_SK[m - 1];
-          monSel.appendChild(opt);
-        }
-
-        yrSel.innerHTML = "";
-        for (let y = 2025; y <= 2030; y++) {
-          const opt = document.createElement("option");
-          opt.value = String(y);
-          opt.textContent = String(y);
-          yrSel.appendChild(opt);
-        }
-
-        daySel.value = "09";
-        monSel.value = "11";
-        yrSel.value = "2026";
-
-        const hourIds = ["startHour", "endHour"];
-        for (const id of hourIds) {
-          const sel = document.getElementById(id);
-          sel.innerHTML = "";
-          for (let h = 0; h < 24; h++) {
-            const val = String(h).padStart(2, "0");
-            const opt = document.createElement("option");
-            opt.value = val;
-            opt.textContent = val;
-            sel.appendChild(opt);
-          }
-        }
-
-        const minIds = ["startMin", "endMin"];
-        for (const id of minIds) {
-          const sel = document.getElementById(id);
-          sel.innerHTML = "";
-          for (let min = 0; min < 60; min += 5) {
-            const val = String(min).padStart(2, "0");
-            const opt = document.createElement("option");
-            opt.value = val;
-            opt.textContent = val;
-            sel.appendChild(opt);
-          }
-        }
-
-        document.getElementById("startHour").value = "06";
-        document.getElementById("startMin").value = "00";
-        document.getElementById("endHour").value = "07";
-        document.getElementById("endMin").value = "30";
-      }
-
-      function getPickedIsoDate() {
-        const d = document.getElementById("skDay").value;
-        const m = document.getElementById("skMonth").value;
-        const y = document.getElementById("skYear").value;
-        return `${y}-${m}-${d}`;
-      }
-
-      function setPickedIsoDate(iso) {
-        const parts = String(iso || "").split("-");
-        if (parts.length !== 3) return;
-        document.getElementById("skYear").value = parts[0];
-        document.getElementById("skMonth").value = parts[1];
-        document.getElementById("skDay").value = parts[2];
-      }
-
-      function getPickedStart24() {
-        return `${document.getElementById("startHour").value}:${document.getElementById("startMin").value}`;
-      }
-
-      function getPickedEnd24() {
-        return `${document.getElementById("endHour").value}:${document.getElementById("endMin").value}`;
-      }
 
       function getNov2026Sample() {
         const rawDays = [
@@ -809,6 +673,7 @@
       }
 
       let state = {
+        adminPin: "0000",
         currentDriver: "Richard Bimbo",
         period: "11.2026",
         drivers: JSON.parse(JSON.stringify(DEFAULT_DRIVERS)),
@@ -817,6 +682,9 @@
           "Richard Bimbo|11.2026": getNov2026Sample()
         }
       };
+
+      let isAdminUnlocked = false;
+      let lockedDriverFromUrl = null;
 
       function loadState() {
         try {
@@ -832,7 +700,26 @@
             };
           }
         } catch (e) {
-          console.warn("Chyba pri čítaní úložiska:", e);
+          console.warn(e);
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const vodicParam = (params.get("vodic") || "").trim();
+        if (vodicParam) {
+          if (!state.drivers[vodicParam]) {
+            state.drivers[vodicParam] = {
+              pin: "1234",
+              rates: { A: 10.00, B: 13.00, C: 2.00, D: 0.00 },
+              descs: {
+                A: "Dvor",
+                B: "AC 35, AC 40, LTM 1040+, Man, Kamion",
+                C: "vikend/sviatok",
+                D: ""
+              }
+            };
+          }
+          state.currentDriver = vodicParam;
+          lockedDriverFromUrl = vodicParam;
         }
       }
 
@@ -840,8 +727,81 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          console.warn("Chyba pri ukladaní:", e);
+          console.warn(e);
         }
+      }
+
+      function initPickers() {
+        const daySel = document.getElementById("skDay");
+        const monSel = document.getElementById("skMonth");
+        const yrSel = document.getElementById("skYear");
+
+        daySel.innerHTML = "";
+        for (let d = 1; d <= 31; d++) {
+          const val = String(d).padStart(2, "0");
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          daySel.appendChild(opt);
+        }
+        monSel.innerHTML = "";
+        for (let m = 1; m <= 12; m++) {
+          const val = String(m).padStart(2, "0");
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = MONTH_NAMES_SK[m - 1];
+          monSel.appendChild(opt);
+        }
+        yrSel.innerHTML = "";
+        for (let y = 2025; y <= 2030; y++) {
+          const opt = document.createElement("option");
+          opt.value = String(y);
+          opt.textContent = String(y);
+          yrSel.appendChild(opt);
+        }
+
+        daySel.value = "09";
+        monSel.value = "11";
+        yrSel.value = "2026";
+
+        for (const id of ["startHour", "endHour"]) {
+          const sel = document.getElementById(id);
+          sel.innerHTML = "";
+          for (let h = 0; h < 24; h++) {
+            const val = String(h).padStart(2, "0");
+            const opt = document.createElement("option");
+            opt.value = val;
+            opt.textContent = val;
+            sel.appendChild(opt);
+          }
+        }
+        for (const id of ["startMin", "endMin"]) {
+          const sel = document.getElementById(id);
+          sel.innerHTML = "";
+          for (let min = 0; min < 60; min += 5) {
+            const val = String(min).padStart(2, "0");
+            const opt = document.createElement("option");
+            opt.value = val;
+            opt.textContent = val;
+            sel.appendChild(opt);
+          }
+        }
+        document.getElementById("startHour").value = "06";
+        document.getElementById("startMin").value = "00";
+        document.getElementById("endHour").value = "07";
+        document.getElementById("endMin").value = "30";
+      }
+
+      function getPickedIsoDate() {
+        return `${document.getElementById("skYear").value}-${document.getElementById("skMonth").value}-${document.getElementById("skDay").value}`;
+      }
+
+      function getPickedStart24() {
+        return `${document.getElementById("startHour").value}:${document.getElementById("startMin").value}`;
+      }
+
+      function getPickedEnd24() {
+        return `${document.getElementById("endHour").value}:${document.getElementById("endMin").value}`;
       }
 
       function currentKey() {
@@ -883,8 +843,7 @@
         }
         const { wd } = getDayOfWeekSk(isoDate);
         if (wd === 0 || wd === 6) return true;
-        const mmdd = isoDate.slice(5);
-        return SLOVAK_FIXED_HOLIDAYS.has(mmdd);
+        return SLOVAK_FIXED_HOLIDAYS.has(isoDate.slice(5));
       }
 
       function computeComputedEntries() {
@@ -897,10 +856,7 @@
         for (const item of rawEntries) {
           const sMin = parse24hToMinutes(item.start);
           const eMin = parse24hToMinutes(item.end);
-          let rawHours = 0;
-          if (sMin !== null && eMin !== null && eMin > sMin) {
-            rawHours = (eMin - sMin) / 60;
-          }
+          const rawHours = (sMin !== null && eMin !== null && eMin > sMin) ? (eMin - sMin) / 60 : 0;
           if (!byDate.has(item.date)) byDate.set(item.date, []);
           byDate.get(item.date).push({ ...item, rawHours });
         }
@@ -952,7 +908,7 @@
         return `${spaced},${decPart} €`;
       }
 
-      function updateEntryPreview() {
+      function updatePreview() {
         const s = getPickedStart24();
         const e = getPickedEnd24();
         const sMin = parse24hToMinutes(s);
@@ -962,50 +918,66 @@
 
         if (sMin !== null && eMin !== null && eMin > sMin) {
           const h = (eMin - sMin) / 60;
-          const noteC = rest ? " • Víkend/sviatok (platí sadzba Typ C)" : " • Bežný deň";
           document.getElementById("entryPreview").innerHTML =
-            `<span>Dĺžka úseku: <strong>${s} – ${e}</strong> (${fmtNum(h)} h)</span><span>${formatSkDate(iso)}${noteC}</span>`;
+            `<span>Úsek: <strong>${s} – ${e}</strong> (${fmtNum(h)} h)</span><span>${formatSkDate(iso)}${rest ? " • Víkend/sviatok (Typ C)" : ""}</span>`;
         } else {
           document.getElementById("entryPreview").innerHTML =
-            `<span>Skontrolujte čas: <strong>Do</strong> musí byť neskôr ako <strong>Od</strong></span><span>${formatSkDate(iso)}</span>`;
+            `<span>Čas <strong>Do</strong> musí byť neskorší ako <strong>Od</strong></span><span>${formatSkDate(iso)}</span>`;
         }
       }
 
-      function renderDriverControls() {
-        const sel = document.getElementById("driverSelect");
-        const names = Object.keys(state.drivers);
-        sel.innerHTML = "";
-        for (const name of names) {
-          const opt = document.createElement("option");
-          opt.value = name;
-          opt.textContent = name;
-          if (name === state.currentDriver) opt.selected = true;
-          sel.appendChild(opt);
-        }
+      function buildPersonalLink(driverName) {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        return `${base}?vodic=${encodeURIComponent(driverName)}`;
+      }
 
+      function renderModeAndControls() {
         const prof = state.drivers[state.currentDriver] || DEFAULT_DRIVERS["Richard Bimbo"];
-        document.getElementById("newDriverName").value = state.currentDriver;
+        document.getElementById("lockedDriverNameDisplay").textContent = state.currentDriver;
         document.getElementById("periodInput").value = state.period;
+        document.getElementById("driverPeriodInput").value = state.period;
 
-        document.getElementById("rateA").value = Number(prof.rates.A).toFixed(2);
-        document.getElementById("descA").value = prof.descs.A || "";
+        const showAdmin = isAdminUnlocked;
+        document.getElementById("adminControlsBox").classList.toggle("hidden", !showAdmin);
+        document.getElementById("driverPeriodOnlyBox").classList.toggle("hidden", showAdmin);
+        document.getElementById("lockBtn").classList.toggle("hidden", !showAdmin);
 
-        document.getElementById("rateB").value = Number(prof.rates.B).toFixed(2);
-        document.getElementById("descB").value = prof.descs.B || "";
+        if (showAdmin) {
+          const sel = document.getElementById("driverSelect");
+          sel.innerHTML = "";
+          for (const name of Object.keys(state.drivers)) {
+            const opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            if (name === state.currentDriver) opt.selected = true;
+            sel.appendChild(opt);
+          }
+          document.getElementById("newDriverName").value = state.currentDriver;
+          document.getElementById("driverPinField").value = prof.pin || "";
+          document.getElementById("rateA").value = Number(prof.rates.A).toFixed(2);
+          document.getElementById("descA").value = prof.descs.A || "";
+          document.getElementById("rateB").value = Number(prof.rates.B).toFixed(2);
+          document.getElementById("descB").value = prof.descs.B || "";
+          document.getElementById("rateC").value = Number(prof.rates.C).toFixed(2);
+          document.getElementById("descC").value = prof.descs.C || "";
+          document.getElementById("rateD").value = Number(prof.rates.D).toFixed(2);
+          document.getElementById("descD").value = prof.descs.D || "";
+          document.getElementById("adminPinField").value = state.adminPin || "0000";
+          document.getElementById("personalLinkBox").textContent = buildPersonalLink(state.currentDriver);
 
-        document.getElementById("rateC").value = Number(prof.rates.C).toFixed(2);
-        document.getElementById("descC").value = prof.descs.C || "";
-
-        document.getElementById("rateD").value = Number(prof.rates.D).toFixed(2);
-        document.getElementById("descD").value = prof.descs.D || "";
-
-        const curDate = getPickedIsoDate();
-        document.getElementById("restDayToggle").checked = isWeekendOrHoliday(curDate);
+          document.getElementById("modeBannerText").innerHTML =
+            `<strong>Režim správcu odomknutý:</strong> Môžete prepínať vodičov, upravovať sadzby a skopírovať osobný odkaz pre konkrétneho vodiča.`;
+        } else {
+          const lockNote = lockedDriverFromUrl
+            ? `<strong>Osobný odkaz vodiča (${state.currentDriver}):</strong> Vidíte a upravujete len svoj výkaz. Zoznam iných vodičov nie je v tomto zobrazení dostupný.`
+            : `<strong>Režim ochrany pred prepnutím:</strong> Zoznam iných vodičov a sadzby sú skryté, aby ste omylom neupravili výkaz iného kolegu.`;
+          document.getElementById("modeBannerText").innerHTML = lockNote;
+        }
       }
 
       function renderAll() {
-        renderDriverControls();
-        updateEntryPreview();
+        renderModeAndControls();
+        updatePreview();
 
         const computed = computeComputedEntries();
         const prof = state.drivers[state.currentDriver] || DEFAULT_DRIVERS["Richard Bimbo"];
@@ -1023,8 +995,8 @@
         const eurB = hB * Number(r.B || 0);
         const eurC = hC * Number(r.C || 0);
         const eurD = hD * Number(r.D || 0);
-        const eurTotal = eurA + eurB + eurC + eurD;
         const workedTotal = hA + hB + hD;
+        const eurTotal = eurA + eurB + eurC + eurD;
 
         document.getElementById("heroTotalPill").textContent =
           `${state.currentDriver} (${state.period}) • ${fmtEur(eurTotal)}`;
@@ -1058,27 +1030,27 @@
             <div class="t-head">CELKOVÝ SUMÁR ZA MESIAC</div>
             <div class="t-hrs">${fmtNum(workedTotal)} h</div>
             <div class="t-eur">${fmtEur(eurTotal)}</div>
-            <div class="t-rate">Spolu odpracované hodiny a suma</div>
+            <div class="t-rate">Spolu hodiny a suma</div>
           </div>
         `;
 
         const tbody = document.getElementById("entriesTableBody");
         if (computed.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="11" class="center">Zatiaľ nie sú zadané žiadne záznamy pre tohto vodiča a obdobie.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="11" class="center">Zatiaľ nie sú zadané žiadne záznamy.</td></tr>`;
           return;
         }
 
-        const rowsHtml = computed.map(item => {
+        tbody.innerHTML = computed.map(item => {
           const baseRate = Number(r[item.type] || 0);
           const cRate = Number(r.C || 0);
           const lineEur = item.netH * baseRate + item.typeCHours * cRate;
-          const dayBadge = item.restDay
+          const badge = item.restDay
             ? `<span class="badge-rest">${item.dayLabel} • Typ C</span>`
             : `<span class="badge-work">${item.dayLabel}</span>`;
           return `
             <tr>
               <td><strong>${formatSkDate(item.date)}</strong></td>
-              <td>${dayBadge} <button type="button" class="btn-light btn-sm" data-toggle-rest="${item.date}">Zmeniť</button></td>
+              <td>${badge} <button type="button" class="btn-light btn-sm" data-toggle-rest="${item.date}">Zmeniť</button></td>
               <td class="center"><strong>${item.type}</strong></td>
               <td>${item.start}</td>
               <td>${item.end}</td>
@@ -1090,9 +1062,7 @@
               <td class="center"><button type="button" class="btn-danger btn-sm" data-del="${item.id}">Zmazať</button></td>
             </tr>
           `;
-        }).join("");
-
-        tbody.innerHTML = rowsHtml + `
+        }).join("") + `
           <tr class="total-row">
             <td colspan="7">CELKOM ZA OBDOBIE (${state.period})</td>
             <td class="num">${fmtNum(workedTotal)}</td>
@@ -1286,6 +1256,32 @@
         URL.revokeObjectURL(url);
       }
 
+      document.getElementById("unlockBtn").addEventListener("click", () => {
+        const entered = document.getElementById("pinInput").value.trim();
+        const prof = state.drivers[state.currentDriver];
+        if (entered && (entered === state.adminPin || (prof && prof.pin && entered === prof.pin))) {
+          isAdminUnlocked = true;
+          document.getElementById("pinInput").value = "";
+          renderAll();
+        } else {
+          alert("Nesprávny PIN kód (predvolený PIN správcu je 0000).");
+        }
+      });
+
+      document.getElementById("toggleModeBtn").addEventListener("click", () => {
+        if (isAdminUnlocked) {
+          isAdminUnlocked = false;
+          renderAll();
+        } else {
+          document.getElementById("pinInput").focus();
+        }
+      });
+
+      document.getElementById("lockBtn").addEventListener("click", () => {
+        isAdminUnlocked = false;
+        renderAll();
+      });
+
       document.querySelectorAll(".chip-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const [t, m] = btn.getAttribute("data-preset").split("|");
@@ -1299,7 +1295,7 @@
           if (id === "skDay" || id === "skMonth" || id === "skYear") {
             document.getElementById("restDayToggle").checked = isWeekendOrHoliday(getPickedIsoDate());
           }
-          updateEntryPreview();
+          updatePreview();
         });
       });
 
@@ -1324,13 +1320,21 @@
         renderAll();
       });
 
+      document.getElementById("driverPeriodInput").addEventListener("change", e => {
+        state.period = e.target.value.trim() || "11.2026";
+        saveState();
+        renderAll();
+      });
+
       document.getElementById("saveDriverBtn").addEventListener("click", () => {
         const name = document.getElementById("newDriverName").value.trim();
+        const pinVal = document.getElementById("driverPinField").value.trim() || "1234";
         if (!name) return;
         const base = state.drivers[state.currentDriver] || DEFAULT_DRIVERS["Richard Bimbo"];
         if (!state.drivers[name]) {
           state.drivers[name] = JSON.parse(JSON.stringify(base));
         }
+        state.drivers[name].pin = pinVal;
         state.currentDriver = name;
         saveState();
         renderAll();
@@ -1348,6 +1352,7 @@
       document.getElementById("saveRatesBtn").addEventListener("click", () => {
         const prof = state.drivers[state.currentDriver];
         if (!prof) return;
+        prof.pin = document.getElementById("driverPinField").value.trim() || prof.pin || "1234";
         prof.rates.A = parseFloat(document.getElementById("rateA").value) || 0;
         prof.rates.B = parseFloat(document.getElementById("rateB").value) || 0;
         prof.rates.C = parseFloat(document.getElementById("rateC").value) || 0;
@@ -1356,6 +1361,7 @@
         prof.descs.B = document.getElementById("descB").value.trim();
         prof.descs.C = document.getElementById("descC").value.trim();
         prof.descs.D = document.getElementById("descD").value.trim();
+        state.adminPin = document.getElementById("adminPinField").value.trim() || "0000";
         saveState();
         renderAll();
       });
@@ -1390,7 +1396,6 @@
         state.currentDriver = "Richard Bimbo";
         state.period = "11.2026";
         state.entriesByKey["Richard Bimbo|11.2026"] = getNov2026Sample();
-        setPickedIsoDate("2026-11-09");
         saveState();
         renderAll();
       });
@@ -1431,7 +1436,7 @@
         reader.readAsText(file, "utf-8");
       });
 
-      initDateAndTimePickers();
+      initPickers();
       loadState();
       renderAll();
     })();
